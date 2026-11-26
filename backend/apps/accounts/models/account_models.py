@@ -3,7 +3,7 @@ from django.contrib.auth.models import AbstractBaseUser
 
 from apps.accounts.managers.account_manager import AccountManager
 from shared.base_models import BaseSoftDeleteModel
-from apps.accounts.enums import Role
+from apps.accounts.enums import Role, Status
 
 class Account(BaseSoftDeleteModel, AbstractBaseUser):
     """
@@ -17,6 +17,11 @@ class Account(BaseSoftDeleteModel, AbstractBaseUser):
         default=Role.USER,
     )
     is_active = models.BooleanField(default=True)
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.NOT_VERIFIED,
+    )
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["username"]
