@@ -1,5 +1,6 @@
 from uuid import UUID
 from django.core.paginator import Paginator
+from django.db import transaction
 
 from apps.accounts.dtos import (
     GetAccountResponse,
@@ -107,15 +108,16 @@ class AccountService:
         Raises:
             AccountNotFoundException: If the account does not exist
         """
-        account = Account.objects.update_status(
-            account_id=account_id,
-            status=status,
-        )
+        with transaction.atomic():
+          account = Account.objects.update_status(
+              account_id=account_id,
+              status=status,
+          )
 
-        if not account:
-            raise AccountNotFoundException()
+          if not account:
+              raise AccountNotFoundException()
 
-        return UpdateAccountResponse(
-            id=account.id,
-            status=account.status,
-        )
+          return UpdateAccountResponse(
+              id=account.id,
+              status=account.status,
+          )

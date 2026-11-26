@@ -80,12 +80,10 @@ class AccountManager(BaseUserManager["Account"]):
 
     def update_status(self, account_id: UUID, status: Status):
         """Update account status"""
-        account = self.get_by_id_with_profile(account_id=account_id)
+        account = self.get_by_id(account_id=account_id)
 
-        if not account:
-            return None
-
-        account.status = status
-        account.save(update_fields=["status", "updated_at"])
+        if account:
+            account.status = status
+            account.save(update_fields=["status", "updated_at"])
 
         return account
