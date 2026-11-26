@@ -7,6 +7,7 @@ from shared.exceptions.chat.private import SelfChatNotAllowedException
 from apps.chats.models import Chat
 from apps.chat_participants.models import ChatParticipant
 from apps.users.models import User
+from apps.accounts.enums import Status
 
 class PrivateChatService:
     
@@ -25,7 +26,7 @@ class PrivateChatService:
         if target_user is None:
             raise UserNotFoundException()
         
-        if not target_user.account.is_active:
+        if target_user.account.status != Status.ACTIVE:
             raise UserInactiveException()
         
         if target_user.id == current_user.id:

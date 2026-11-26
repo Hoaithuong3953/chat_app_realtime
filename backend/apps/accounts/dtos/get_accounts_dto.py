@@ -1,7 +1,7 @@
 from uuid import UUID
 from pydantic import BaseModel, Field, ConfigDict
 
-from apps.accounts.enums import Role
+from apps.accounts.enums import Role, Status
 from shared.pagination_dto import PaginationResponse
 
 class GetAccountsRequest(BaseModel):
@@ -10,7 +10,7 @@ class GetAccountsRequest(BaseModel):
 
     q: str | None = Field(default=None, description="Search by email, username, or full name")
     role: Role | None = Field(default=None, description="Filter accounts by role")
-    is_active: bool | None = Field(default=None, description="Filter accounts by active status")
+    status: Status | None = Field(default=None, description="Filter accounts by status")
     page: int = Field(description="Page number")
     page_size: int = Field(description="Number of accounts per page")
 
@@ -22,7 +22,7 @@ class AccountItemResponse(BaseModel):
     email: str = Field(description="Account email address")
     username: str = Field(description="Account username")
     role: Role = Field(description="Account role")
-    is_active: bool = Field(description="Whether the account is active")
+    status: Status = Field(description="Whether the account is active")
     full_name: str = Field(description="User's full name")
     avatar_url: str | None = Field(description="User's avatar URL")
 

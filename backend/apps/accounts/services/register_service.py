@@ -56,6 +56,6 @@ class RegisterService:
             username=account.username,
             full_name=user.full_name,
             role=account.role,
-            is_active=account.is_active,
+            status=account.status,
             created_at=account.created_at,
         )

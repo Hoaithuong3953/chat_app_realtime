@@ -28,7 +28,7 @@ class AccountDetailView(BaseApiView):
 
         result = AccountService.update_account(
             account_id=account_id,
-            is_active=serializer.validated_data["is_active"],
+            status=serializer.validated_data["status"],
         )
 
         return self.success_response(

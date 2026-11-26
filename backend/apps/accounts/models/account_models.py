@@ -16,7 +16,6 @@ class Account(BaseSoftDeleteModel, AbstractBaseUser):
         choices=Role.choices,
         default=Role.USER,
     )
-    is_active = models.BooleanField(default=True)
     status = models.CharField(
         max_length=20,
         choices=Status.choices,

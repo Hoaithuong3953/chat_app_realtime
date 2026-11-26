@@ -31,6 +31,6 @@ class MeService:
             email=account.email,
             username=account.username,
             role=account.role,
-            is_active=account.is_active,
+            status=account.status,
             created_at=account.created_at,
         )

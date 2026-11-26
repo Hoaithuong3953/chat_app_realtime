@@ -2,6 +2,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 from django.db import models
 
+from apps.accounts.enums import Status
+
 if TYPE_CHECKING:
     from apps.users.models import User
 
@@ -20,7 +22,7 @@ class UserManager(models.Manager["User"]):
         """Get all active users"""
         return (
             self.select_related("account")
-            .filter(account__is_active=True)
+            .filter(account__status=Status.ACTIVE)
         )
     
     def get_active_users_by_ids(self, user_ids):

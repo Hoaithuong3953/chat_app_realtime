@@ -2,7 +2,7 @@ from datetime import datetime
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from apps.accounts.enums import Role
+from apps.accounts.enums import Role, Status
 
 class MeResponse(BaseModel):
     """Response DTO return after successful get current user infomation"""
@@ -11,6 +11,6 @@ class MeResponse(BaseModel):
     id: UUID = Field(description="Unique user account ID")
     email: EmailStr = Field(description="The email address")
     username: str = Field(description="The username")
-    role: Role = Field(description="The role of user account (USER, ADMIN)")
-    is_active: bool = Field(description="Status of user account")
+    role: Role = Field(description="The role of user account")
+    status: Status = Field(description="Status of user account")
     created_at: datetime = Field(description="User account creation time")

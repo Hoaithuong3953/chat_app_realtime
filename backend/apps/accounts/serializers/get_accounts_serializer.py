@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from apps.accounts.enums import Role
+from apps.accounts.enums import Role, Status
 
 class GetAccountsSerializer(serializers.Serializer):
     """Serializer for filtering accounts"""
@@ -13,7 +13,8 @@ class GetAccountsSerializer(serializers.Serializer):
         required=False,
         allow_null=True,
     )
-    is_active = serializers.BooleanField(
+    status = serializers.ChoiceField(
+        choices=Status.choices,
         required=False,
         allow_null=True,
     )
@@ -33,5 +34,5 @@ class GetAccountsSerializer(serializers.Serializer):
         """Set default values for optional filters"""
         attrs.setdefault("q", None)
         attrs.setdefault("role", None)
-        attrs.setdefault("is_active", None)
+        attrs.setdefault("status", None)
         return attrs

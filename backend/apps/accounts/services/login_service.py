@@ -9,6 +9,7 @@ from shared.security import (
     RefreshTokenService,
     TokenHasher
 )
+from apps.accounts.enums import Status
 
 class LoginService:
     """
@@ -40,7 +41,7 @@ class LoginService:
         if not account.check_password(dto.password):
             raise InvalidCredentialsException()
         
-        if not account.is_active:
+        if account.status != Status.ACTIVE:
             raise AccountDisabledException()
         
         access_token = str(AccessToken.for_user(account))

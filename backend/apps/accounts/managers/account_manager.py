@@ -3,8 +3,9 @@ from typing import TYPE_CHECKING
 from uuid import UUID
 from django.contrib.auth.base_user import BaseUserManager
 from django.db.models import Q
+from django.utils import timezone
 
-from apps.accounts.enums import Role
+from apps.accounts.enums import Role, Status
 
 if TYPE_CHECKING:
     from apps.accounts.models import Account
@@ -17,9 +18,6 @@ class AccountManager(BaseUserManager["Account"]):
     """
     def create_account(self, email: str, username: str, password: str, **extra_fields):
         """Create and return a regular user account"""
-        extra_fields.setdefault("is_active", True)
-        extra_fields.setdefault("role", Role.USER)
-
         account = self.model(
             email=email,
             username=username,
@@ -53,7 +51,7 @@ class AccountManager(BaseUserManager["Account"]):
         self,
         q: str | None = None,
         role: Role | None = None,
-        is_active: bool | None = None,
+        status: Status | None = None,
     ):
         queryset = self.select_related("user_profile")
 
@@ -67,8 +65,8 @@ class AccountManager(BaseUserManager["Account"]):
         if role is not None:
             queryset = queryset.filter(role=role)
 
-        if is_active is not None:
-            queryset = queryset.filter(is_active=is_active)
+        if status is not None:
+            queryset = queryset.filter(status=status)
 
         return queryset.order_by("-created_at")
 
@@ -80,14 +78,14 @@ class AccountManager(BaseUserManager["Account"]):
             .first()
         )
 
-    def update_status(self, account_id: UUID, is_active: bool):
+    def update_status(self, account_id: UUID, status: Status):
         """Update account status"""
         account = self.get_by_id_with_profile(account_id=account_id)
 
         if not account:
             return None
 
-        account.is_active = is_active
-        account.save(update_fields=["is_active", "updated_at"])
+        account.status = status
+        account.save(update_fields=["status", "updated_at"])
 
         return account

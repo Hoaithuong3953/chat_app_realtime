@@ -11,6 +11,7 @@ from apps.accounts.dtos import (
 from apps.accounts.models import Account
 from shared.exceptions.auth.account import AccountNotFoundException
 from shared.pagination_dto import PaginationResponse
+from apps.accounts.enums import Status
 
 class AccountService:
     """Service for managing user accounts"""
@@ -92,13 +93,13 @@ class AccountService:
         )
 
     @staticmethod
-    def update_account(account_id: UUID, is_active: bool) -> UpdateAccountResponse:
+    def update_account(account_id: UUID, status: Status) -> UpdateAccountResponse:
         """
         Update an account's active status
 
         Args:
             account_id: The account ID
-            is_active: The new active status
+            status: The new account status
 
         Returns:
             The updated account status
@@ -108,7 +109,7 @@ class AccountService:
         """
         account = Account.objects.update_status(
             account_id=account_id,
-            is_active=is_active,
+            status=status,
         )
 
         if not account:
@@ -116,5 +117,5 @@ class AccountService:
 
         return UpdateAccountResponse(
             id=account.id,
-            is_active=account.is_active,
+            status=account.status,
         )

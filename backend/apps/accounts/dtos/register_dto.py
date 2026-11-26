@@ -2,7 +2,7 @@ from datetime import datetime
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from apps.accounts.enums import Role
+from apps.accounts.enums import Role, Status
 
 class RegisterRequest(BaseModel):
     """Request DTO for user registration"""
@@ -22,5 +22,5 @@ class RegisterResponse(BaseModel):
     username: str = Field(description="The registered username")
     full_name: str = Field(description="The registered name")
     role: Role = Field(description="The role of user account (USER, ADMIN)")
-    is_active: bool = Field(description="Status of user account")
+    status: Status = Field(description="Status of user account")
     created_at: datetime = Field(description="User account creation time")
