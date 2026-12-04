@@ -3,6 +3,8 @@
   "description": "Tạo tài khoản mới để bắt đầu sử dụng",
   "submit": "Đăng ký",
   "success": "Đăng ký tài khoản thành công",
+  "haveAccount": "Bạn đã có tài khoản?",
+  "login": "Đăng nhập",
 
   "fields": {
     "fullName": "Họ và tên",

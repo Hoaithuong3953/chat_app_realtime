@@ -1,14 +1,16 @@
-import {Button, PasswordInput, Stack, TextInput} from '@mantine/core'
+import {Button, PasswordInput, Stack, TextInput, Text, Anchor} from '@mantine/core'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useMemo } from 'react'
+import { Link } from 'react-router-dom'
 
 import {
   createLoginSchema,
   type LoginFormValues,
 } from '@/features/auth/schemas'
+import { PATHS } from '@/app/routes/paths'
 
 interface LoginFormProps {
   onSubmit: (values: LoginFormValues) => void
@@ -42,7 +44,7 @@ export function LoginForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <Stack gap="md">
+      <Stack gap='md'>
         <TextInput
           label={tAuth('fields.identifier')}
           placeholder={tAuth('placeholders.identifier')}
@@ -62,12 +64,19 @@ export function LoginForm({
         />
 
         <Button
-          type="submit"
+          type='submit'
           loading={isPending}
           fullWidth
         >
           {tAuth('submit')}
         </Button>
+
+        <Text size='sm' ta='center'>
+          {tAuth('noAccount')}{' '}
+          <Anchor component={Link} to={PATHS.AUTH.REGISTER} fw={600}>
+            {tAuth('register')}
+          </Anchor>
+        </Text>
       </Stack>
     </form>
   )

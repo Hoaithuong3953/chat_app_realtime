@@ -3,16 +3,20 @@ import {
   PasswordInput,
   Stack,
   TextInput,
+  Text,
+  Anchor,
 } from '@mantine/core'
 import {zodResolver} from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useEffect, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 
 import {
   createRegisterSchema,
   type RegisterFormValues,
 } from '@/features/auth/schemas'
+import { PATHS } from '@/app/routes/paths'
 
 interface RegisterFormProps {
   onSubmit: (values: RegisterFormValues) => void
@@ -101,6 +105,13 @@ export function RegisterForm({
         >
           {tAuth('submit')}
         </Button>
+
+        <Text size='sm' ta='center'>
+          {tAuth('haveAccount')}{' '}
+          <Anchor component={Link} to={PATHS.AUTH.LOGIN} fw={600}>
+            {tAuth('login')}
+          </Anchor>
+        </Text>
       </Stack>
     </form>
   )

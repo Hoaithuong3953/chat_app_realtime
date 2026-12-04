@@ -3,6 +3,8 @@
   "description": "Sign in to your account",
   "submit": "Login",
   "success": "Login successful",
+  "noAccount": "Don't have an account?",
+  "register": "Create account",
 
   "fields": {
     "identifier": "Email or username",
